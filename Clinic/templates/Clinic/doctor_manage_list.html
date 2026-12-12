@@ -1,0 +1,31 @@
+{% extends 'Clinic/base.html' %}
+{% block title %}Manage Doctors - Green Life Clinic{% endblock %}
+{% block content %}
+<h2>Manage Doctors</h2>
+<a href="{% url 'clinic:doctor_add' %}" class="btn btn-success mb-3">Add Doctor</a>
+<div class="table-responsive">
+<table class="table table-bordered table-striped">
+    <thead class="table-success">
+        <tr><th>Name</th><th>Department</th><th>Specialization</th><th>Joining Date</th><th>Fee</th><th>Available</th><th>Action</th></tr>
+    </thead>
+    <tbody>
+        {% for d in doctors %}
+        <tr>
+            <td>{{ d.name }}</td>
+            <td>{{ d.department }}</td>
+            <td>{{ d.specialization }}</td>
+            <td>{{ d.joining_date|date:"d M Y" }}</td>
+            <td>{{ d.fee|floatformat:2 }}</td>
+            <td>{{ d.available|yesno:"Yes,No" }}</td>
+            <td>
+                <a href="{% url 'clinic:doctor_edit' d.pk %}" class="btn btn-sm btn-outline-success">Edit</a>
+                <a href="{% url 'clinic:doctor_delete' d.pk %}" class="btn btn-sm btn-outline-danger">Delete</a>
+            </td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="7" class="text-center">No doctor found.</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+</div>
+{% endblock %}

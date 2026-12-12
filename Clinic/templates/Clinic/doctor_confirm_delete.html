@@ -1,0 +1,11 @@
+{% extends 'Clinic/base.html' %}
+{% block title %}Delete Doctor - Green Life Clinic{% endblock %}
+{% block content %}
+<h2>Delete Doctor</h2>
+<div class="alert alert-warning">Are you sure you want to delete {{ object.name }}?</div>
+<form method="post">
+    {% csrf_token %}
+    <button type="submit" class="btn btn-danger">Yes, Delete</button>
+    <a href="{% url 'clinic:doctor_manage' %}" class="btn btn-secondary">No</a>
+</form>
+{% endblock %}

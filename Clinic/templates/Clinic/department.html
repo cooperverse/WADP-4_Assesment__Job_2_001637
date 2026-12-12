@@ -1,0 +1,7 @@
+{% extends 'Clinic/base.html' %}
+{% block title %}{{ dept_name }} - Green Life Clinic{% endblock %}
+{% block content %}
+<h2>{{ dept_name }}</h2>
+{% include 'Clinic/_doctor_table.html' %}
+<a href="{% url 'clinic:home' %}" class="btn btn-secondary">Back</a>
+{% endblock %}

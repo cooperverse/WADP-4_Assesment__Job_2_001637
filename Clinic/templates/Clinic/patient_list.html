@@ -1,0 +1,32 @@
+{% extends 'Clinic/base.html' %}
+{% block title %}Patients - Green Life Clinic{% endblock %}
+{% block content %}
+<h2>Patients ({{ patients|length }})</h2>
+<div class="table-responsive">
+<table class="table table-bordered table-striped">
+    <thead class="table-success">
+        <tr><th>Username</th><th>Name</th><th>Email</th><th>Phone</th><th>Age</th><th>Gender</th><th></th></tr>
+    </thead>
+    <tbody>
+        {% for p in patients %}
+        <tr>
+            <td>{{ p.user.username }}</td>
+            <td>{{ p.user.first_name|title }}</td>
+            <td>{{ p.user.email }}</td>
+            <td>{{ p.phone }}</td>
+            <td>{{ p.age }}</td>
+            <td>{{ p.gender }}</td>
+            <td>
+                <form method="post" action="{% url 'clinic:patient_delete' p.id %}">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-sm btn-outline-danger">Delete</button>
+                </form>
+            </td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="7" class="text-center">No patient registered.</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+</div>
+{% endblock %}

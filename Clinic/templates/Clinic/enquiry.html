@@ -1,0 +1,10 @@
+{% extends 'Clinic/base.html' %}
+{% block title %}Enquiry - Green Life Clinic{% endblock %}
+{% block content %}
+<h2>Send an Enquiry</h2>
+<form method="post" class="col-md-8">
+    {% csrf_token %}
+    {% include 'Clinic/_form.html' %}
+    <button type="submit" class="btn btn-success">Send</button>
+</form>
+{% endblock %}

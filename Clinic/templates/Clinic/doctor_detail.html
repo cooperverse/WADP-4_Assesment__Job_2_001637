@@ -1,0 +1,26 @@
+{% extends 'Clinic/base.html' %}
+{% block title %}{{ doctor.name }} - Green Life Clinic{% endblock %}
+{% block content %}
+<div class="card">
+    <div class="card-header bg-success text-white"><h4 class="mb-0">{{ doctor.name }}</h4></div>
+    <div class="card-body">
+        <table class="table table-bordered">
+            <tr><th>Department</th><td>{{ doctor.department }}</td></tr>
+            <tr><th>Specialization</th><td>{{ doctor.specialization }}</td></tr>
+            <tr><th>Joining Date</th><td>{{ doctor.joining_date|date:"d F Y" }}</td></tr>
+            <tr><th>Fee</th><td>{{ doctor.fee|floatformat:2 }} Tk</td></tr>
+            <tr><th>Available</th><td>{{ doctor.available|yesno:"Yes,No" }}</td></tr>
+        </table>
+        {% if doctor.available %}
+            <div class="alert alert-success">This doctor is available now.</div>
+        {% else %}
+            <div class="alert alert-warning">This doctor is not available now.</div>
+        {% endif %}
+        {% if doctor.available %}
+        <a href="{% url 'clinic:appointment_request' %}?doctor={{ doctor.id }}" class="btn btn-success">Request Appointment</a>
+        {% endif %}
+        <a href="{% url 'clinic:enquiry' %}" class="btn btn-outline-success">Send Enquiry</a>
+        <a href="{% url 'clinic:doctor_list' %}" class="btn btn-secondary">Back to List</a>
+    </div>
+</div>
+{% endblock %}

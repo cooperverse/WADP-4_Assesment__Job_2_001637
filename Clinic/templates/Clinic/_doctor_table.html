@@ -1,0 +1,36 @@
+<div class="table-responsive">
+<table class="table table-bordered table-striped">
+    <thead class="table-success">
+        <tr>
+            <th>Name</th>
+            <th>Department</th>
+            <th>Specialization</th>
+            <th>Joining Date</th>
+            <th>Fee</th>
+            <th>Available</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for d in doctors %}
+        <tr>
+            <td>{{ d.name|upper }}</td>
+            <td>{{ d.department|title }}</td>
+            <td>{{ d.specialization }}</td>
+            <td>{{ d.joining_date|date:"d M Y" }}</td>
+            <td>{{ d.fee|floatformat:2 }} Tk</td>
+            <td>
+                {% if d.available %}
+                    <span class="badge bg-success">{{ d.available|yesno:"Yes,No" }}</span>
+                {% else %}
+                    <span class="badge bg-danger">{{ d.available|yesno:"Yes,No" }}</span>
+                {% endif %}
+            </td>
+            <td><a class="btn btn-sm btn-outline-success" href="{% url 'clinic:doctor_detail' d.id %}">Details</a></td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="7" class="text-center">No doctor found.</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+</div>

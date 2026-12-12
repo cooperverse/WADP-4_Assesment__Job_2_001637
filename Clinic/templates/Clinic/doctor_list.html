@@ -1,0 +1,20 @@
+{% extends 'Clinic/base.html' %}
+{% block title %}Doctors - Green Life Clinic{% endblock %}
+{% block content %}
+<h2>Doctor List</h2>
+
+<form method="get" class="row g-2 mb-4">
+    <div class="col-md-5">
+        <input type="text" name="name" value="{{ name }}" class="form-control" placeholder="Search by name">
+    </div>
+    <div class="col-md-5">
+        <input type="text" name="specialization" value="{{ specialization }}" class="form-control" placeholder="Search by specialization">
+    </div>
+    <div class="col-md-2 d-grid">
+        <button type="submit" class="btn btn-success">Search</button>
+    </div>
+</form>
+
+<p>{{ doctors|length }} doctor{{ doctors|length|pluralize }} found.</p>
+{% include 'Clinic/_doctor_table.html' %}
+{% endblock %}

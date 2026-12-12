@@ -1,0 +1,11 @@
+{% extends 'Clinic/base.html' %}
+{% block title %}Appointment Request - Green Life Clinic{% endblock %}
+{% block content %}
+<h2>Request an Appointment</h2>
+<form method="post" class="col-md-8">
+    {% csrf_token %}
+    {% include 'Clinic/_form.html' %}
+    <button type="submit" class="btn btn-success">Send Request</button>
+    <a href="{% url 'clinic:my_appointments' %}" class="btn btn-secondary">Back</a>
+</form>
+{% endblock %}
